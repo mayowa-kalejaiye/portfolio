@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seto Jets — Case Study — Mayowa Kalejaiye</title>
+<meta name="description" content="Case study: Seto Jets — a private jet charter platform built end-to-end by Mayowa Kalejaiye as CTO. Fleet and route search, aircraft detail, availability and broker-confirmed booking requests.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seto Jets — Case Study — Mayowa Kalejaiye">
+<meta property="og:description" content="Case study: Seto Jets — a private jet charter platform built end-to-end by Mayowa Kalejaiye as CTO. Fleet and route search, aircraft detail, availability and broker-confirmed booking requests.">
+<meta property="og:url" content="https://mayowa-kalejaiye.vercel.app/projects/setojets.html">
+<meta property="og:image" content="https://mayowa-kalejaiye.vercel.app/images/setojets-og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+
+<script>
+(function(){try{var t=localStorage.getItem('theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/case.css">
+</head>
+<body>
+
+<header class="case-top">
+  <a class="brand" href="../index.html">Mayowa Kalejaiye</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+    <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+    <svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+  </button>
+</header>
+
+<main class="case-main">
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+
+  <div class="case-sub">Case Study &middot; Private Aviation Platform</div>
+  <h1 class="case-title">Seto Jets</h1>
+  <p class="case-description">A private jet charter platform for Nigeria and worldwide: search the fleet, compare aircraft, check availability and send a request that a broker confirms. Built end-to-end as CTO.</p>
+
+  <div class="case-links">
+    <a class="case-link" href="https://www.setojets.com" target="_blank" rel="noopener noreferrer">Visit setojets.com &nearr;</a>
+  </div>
+
+  <div class="case-tags">
+    <span class="case-tag">Next.js</span>
+    <span class="case-tag">TypeScript</span>
+    <span class="case-tag">Supabase</span>
+    <span class="case-tag">Tailwind CSS</span>
+    <span class="case-tag">Resend</span>
+    <span class="case-tag">Vercel</span>
+  </div>
+
+  <div class="case-hero-image">
+    <img src="../images/setojets-home.webp" alt="Seto Jets homepage — private jet charter search over a Legacy 650">
+  </div>
+
+  <div class="gallery">
+    <div class="gallery-item"><img src="../images/setojets-fleet.webp" alt="Seto Jets fleet page — midsize, heavy and ultra-long-range aircraft"></div>
+    <div class="gallery-item"><img src="../images/setojets-legacy-650.webp" alt="Seto Jets aircraft detail page — Legacy 650 gallery, specifications and availability calendar"></div>
+    <div class="gallery-item"><img src="../images/setojets-search.webp" alt="Seto Jets route search — Lagos to London results with aircraft recommendations"></div>
+    <div class="gallery-item"><img src="../images/setojets-booking.webp" alt="Seto Jets request-to-book form — trip details and broker confirmation"></div>
+    <div class="gallery-item"><img src="../images/setojets-routes.webp" alt="Seto Jets charter routes page — route guides with distance, flight time and aircraft picks"></div>
+    <div class="gallery-item"><img src="../images/setojets-about.webp" alt="Seto Jets experience page — editorial private aviation brand site"></div>
+  </div>
+
+  <div class="case-body">
+
+    <section class="case-section">
+      <h2 class="case-h2">Context</h2>
+      <p class="case-p">Charter enquiries start with a route, a date and a passenger count. The client needs to know which aircraft can fly it, what the cabin looks like, whether the date is open, and what happens next. The product needed to make that path legible without pretending a charter is a checkout.</p>
+      <p class="case-p">Seto Jets is a broker-assisted private aviation business, not an airline. The site had to carry the fleet, the specifications and the route context, then hand a complete trip brief to a broker who confirms the aircraft, crew, slots and final quote.</p>
+    </section>
+
+    <section class="case-section">
+      <h2 class="case-h2">What I built</h2>
+      <p class="case-p">Seto Jets is a live private jet charter platform covering the full request path. The public side includes a searchable fleet of midsize, heavy and ultra-long-range aircraft; route search with great-circle distance and estimated flight time; aircraft detail pages with galleries, specifications, amenities and FAQs; an availability calendar; and a request-to-book flow that captures the trip and emails the brief to the broker.</p>
+      <p class="case-p">Behind the public site: a Supabase data layer, public availability blocks, account and trip lookup, an internal ops console for bookings and fleet availability, and transactional email through Resend. The product is built with Next.js, TypeScript, Tailwind CSS and Supabase, and deployed on Vercel.</p>
+    </section>
+
+    <section class="case-section">
+      <h2 class="case-h2">Why this approach</h2>
+      <p class="case-p">Charter is a broker-assisted sale, not a commodity checkout. The interface had to be clear about estimates: search results show aircraft fit and estimated flight time, the request form says no payment is taken online, and a broker confirms the exact aircraft, crew, slots and itemised quote. That constraint shaped the build: surface enough detail for a client to choose confidently, then hand off to a human with the full trip context.</p>
+      <p class="case-p">It also keeps the fleet honest. Photos are representative, specifications are published, and availability is visible before the request. When an aircraft is blocked for a date, the search result says so and offers the waitlist path instead of hiding the problem.</p>
+    </section>
+
+    <section class="case-section">
+      <h2 class="case-h2">Role &amp; scope</h2>
+      <p class="case-p">CTO / technical lead. I built the product end-to-end: product architecture, the Next.js front end, the Supabase schema and APIs, the availability and booking flows, transactional email, the internal ops console, deployment, and ongoing technical direction.</p>
+    </section>
+
+    <section class="case-section">
+      <h2 class="case-h2">Stack</h2>
+      <p class="case-p">Next.js App Router and TypeScript on the front end, Tailwind CSS for the interface, Supabase for data and auth, Resend for transactional email, and Vercel for deployment.</p>
+    </section>
+
+    <section class="case-section">
+      <h2 class="case-h2">Result &middot; shipped</h2>
+
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-value">8</div><div class="metric-label">aircraft in the public fleet</div></div>
+        <div class="metric"><div class="metric-value">3</div><div class="metric-label">cabin classes: midsize, heavy and ultra-long-range</div></div>
+        <div class="metric"><div class="metric-value">12</div><div class="metric-label">route guides with distance, flight time and aircraft picks</div></div>
+        <div class="metric"><div class="metric-value"><span class="accent">0</span></div><div class="metric-label">online payments &mdash; every trip is broker-confirmed</div></div>
+      </div>
+
+      <p class="case-p">Seto Jets is live at <a href="https://www.setojets.com" target="_blank" rel="noopener noreferrer">setojets.com</a>. The product covers the full public path from route search to request, with an ops console behind it for the team. The build is deliberately transparent: flight times and starting rates are estimates, aircraft photography is representative, and the broker confirms the exact aircraft, crew, slots and itemised quote before anything is committed.</p>
+
+      <p class="case-p">The result is a charter product that feels closer to a private aviation desk than a booking form&mdash;fleet and route detail up front, availability in context, and a request that arrives with enough information for a broker to act on it.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="case-footer">
+  <span>&copy; 2026 Mayowa Kalejaiye</span>
+  <a class="back-link" href="#" style="margin-bottom: 0;">Back to top &uarr;</a>
+</footer>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+<script src="../assets/js/case-lightbox.js" defer></script>
+</body>
+</html>
