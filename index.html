@@ -176,12 +176,12 @@
 
   .hero-banner {
     position: relative;
-    width: 100%;
+    width: calc(100% + 48px);
+    margin-left: -24px;
+    margin-right: -24px;
     aspect-ratio: 3.6 / 1;
     min-height: 150px;
     overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 18px;
     background: #fff;
   }
 
@@ -194,9 +194,9 @@
   }
 
   .hero-profile {
-    --hero-avatar-size: clamp(88px, 15vw, 132px);
-    margin-top: clamp(-66px, -7.5vw, -44px);
-    padding-left: 4px;
+    --hero-avatar-size: clamp(88px, 18vw, 156px);
+    margin-top: clamp(-78px, -9vw, -44px);
+    padding-left: 0;
   }
 
   .hero-id-copy {
@@ -769,13 +769,15 @@
       gap: 32px;
     }
     .hero-banner {
-      aspect-ratio: 2.5 / 1;
+      width: calc(100% + 32px);
+      margin-left: -16px;
+      margin-right: -16px;
+      aspect-ratio: 3 / 1;
       min-height: 140px;
-      border-radius: 14px;
     }
     .hero-profile {
-      --hero-avatar-size: 84px;
-      margin-top: -42px;
+      --hero-avatar-size: clamp(84px, 20vw, 138px);
+      margin-top: clamp(-69px, -10vw, -42px);
     }
     .hero-id-copy {
       margin-top: 14px;
