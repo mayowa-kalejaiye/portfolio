@@ -198,6 +198,20 @@
     pointer-events: none;
   }
 
+  .hero-banner::after {
+    /* Fade the white loop into the page at the bottom and sides; keep the fade shallow so the name stays black. */
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to top, var(--background), transparent),
+      linear-gradient(to right, var(--background), transparent 4%, transparent 96%, var(--background));
+    background-repeat: no-repeat;
+    background-position: bottom, center;
+    background-size: 100% clamp(6px, 1.1vw, 10px), 100% 100%;
+  }
+
   .hero-profile {
     --hero-avatar-size: clamp(84px, 18vw, 156px);
     --hero-avatar-half: clamp(42px, 9vw, 78px);
@@ -976,8 +990,8 @@
 
   <section id="intro" class="hero">
     <div class="hero-banner">
-      <video autoplay loop muted playsinline preload="auto" poster="images/grown-banner-poster.webp" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen" tabindex="-1" draggable="false" aria-hidden="true">
-        <source src="images/grown-banner.mp4" type="video/mp4">
+      <video autoplay loop muted playsinline preload="auto" poster="images/zero-to-one-banner-poster.webp" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen" tabindex="-1" draggable="false" aria-hidden="true">
+        <source src="images/zero-to-one-banner.mp4" type="video/mp4">
       </video>
     </div>
     <div class="hero-profile">
