@@ -186,12 +186,17 @@
     background: #fff;
   }
 
-  .hero-banner img {
+  .hero-banner img,
+  .hero-banner video {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 48%;
+    object-position: center;
+  }
+
+  .hero-banner video {
+    pointer-events: none;
   }
 
   .hero-profile {
@@ -959,7 +964,9 @@
 
   <section id="intro" class="hero">
     <div class="hero-banner">
-      <img src="images/what-if-banner.webp" alt="What if..." width="1720" height="520" fetchpriority="high">
+      <video autoplay loop muted playsinline preload="auto" poster="images/grown-banner-poster.webp" disablepictureinpicture controlslist="nodownload noplaybackrate nofullscreen" tabindex="-1" draggable="false" aria-hidden="true">
+        <source src="images/grown-banner.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="hero-profile">
       <img src="images/mayowa.webp" alt="Mayowa Kalejaiye" class="hero-avatar" width="512" height="512">
