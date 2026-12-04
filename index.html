@@ -176,7 +176,6 @@
 
   .hero-banner {
     position: relative;
-    z-index: 1;
     width: calc(100% + 48px);
     margin-left: -24px;
     margin-right: -24px;
@@ -202,8 +201,8 @@
   .hero-profile {
     --hero-avatar-size: clamp(84px, 18vw, 156px);
     --hero-avatar-half: clamp(42px, 9vw, 78px);
+    /* No z-index: on mobile the copy needs to blend with the banner behind it. */
     position: relative;
-    z-index: 2;
     margin-top: calc(0px - var(--hero-avatar-half) - 40px);
     display: flex;
     align-items: flex-end;
@@ -812,6 +811,19 @@
       --hero-avatar-half: clamp(42px, 9vw, 78px);
       margin-top: calc(0px - var(--hero-avatar-half) - 32px);
       gap: clamp(12px, 3vw, 18px);
+    }
+    .hero-id-copy {
+      /* Lift the name across the banner edge; difference keeps it legible on white and black. */
+      margin-bottom: 18px;
+      color: #fff;
+      mix-blend-mode: difference;
+    }
+    .hero-name {
+      color: inherit;
+    }
+    .hero-role {
+      color: inherit;
+      opacity: 0.7;
     }
     .footer {
       padding-left: 16px;
