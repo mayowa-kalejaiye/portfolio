@@ -183,6 +183,7 @@
     min-height: 150px;
     overflow: hidden;
     background: #fff;
+    box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.85);
   }
 
   .hero-banner img,
@@ -198,19 +199,6 @@
     pointer-events: none;
   }
 
-  .hero-banner::after {
-    /* Fade the white loop into the page at the bottom and sides; keep the fade shallow so the name stays black. */
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to top, var(--background), transparent),
-      linear-gradient(to right, var(--background), transparent 4%, transparent 96%, var(--background));
-    background-repeat: no-repeat;
-    background-position: bottom, center;
-    background-size: 100% clamp(3px, 0.5vw, 4px), 100% 100%;
-  }
 
   .hero-profile {
     --hero-avatar-size: clamp(84px, 18vw, 156px);
