@@ -180,7 +180,7 @@
     width: calc(100% + 48px);
     margin-left: -24px;
     margin-right: -24px;
-    aspect-ratio: 609 / 200;
+    aspect-ratio: 3.6 / 1;
     min-height: 150px;
     overflow: hidden;
     background: #fff;
@@ -195,29 +195,33 @@
   }
 
   .hero-profile {
-    --hero-avatar-size: clamp(96px, 21.4vw, 184px);
+    --hero-avatar-size: clamp(84px, 18vw, 156px);
+    --hero-avatar-half: clamp(42px, 9vw, 78px);
     position: relative;
     z-index: 2;
-    margin-top: clamp(-92px, -10.7vw, -48px);
+    margin-top: calc(0px - var(--hero-avatar-half) - 40px);
     display: flex;
     align-items: flex-end;
-    gap: clamp(16px, 2.4vw, 24px);
+    gap: clamp(14px, 2.2vw, 22px);
     padding-left: 0;
   }
 
   .hero-id-copy {
     margin-top: 0;
     padding-bottom: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .hero-name {
-    font-size: clamp(20px, 3.25vw, 28px);
+    font-size: clamp(20px, 2.8vw, 24px);
     font-weight: 700;
     letter-spacing: -0.02em;
   }
 
   .hero-role {
-    font-size: clamp(16px, 2.1vw, 18px);
+    font-size: clamp(16px, 1.9vw, 18px);
     color: var(--text-secondary);
   }
 
@@ -783,13 +787,10 @@
       min-height: 140px;
     }
     .hero-profile {
-      --hero-avatar-size: clamp(84px, 21.3vw, 164px);
-      margin-top: clamp(-82px, -10.65vw, -42px);
+      --hero-avatar-size: clamp(84px, 18vw, 156px);
+      --hero-avatar-half: clamp(42px, 9vw, 78px);
+      margin-top: calc(0px - var(--hero-avatar-half) - 32px);
       gap: clamp(12px, 3vw, 18px);
-    }
-    .hero-id-copy {
-      margin-top: 0;
-      padding-bottom: 2px;
     }
     .footer {
       padding-left: 16px;
