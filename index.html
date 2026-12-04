@@ -168,7 +168,7 @@
   }
 
   .hero {
-    margin-top: 64px;
+    margin-top: 0;
     display: flex;
     flex-direction: column;
     gap: 40px;
@@ -176,6 +176,7 @@
 
   .hero-banner {
     position: relative;
+    z-index: 1;
     width: calc(100% + 48px);
     margin-left: -24px;
     margin-right: -24px;
@@ -195,12 +196,18 @@
 
   .hero-profile {
     --hero-avatar-size: clamp(96px, 21.4vw, 184px);
+    position: relative;
+    z-index: 2;
     margin-top: clamp(-92px, -10.7vw, -48px);
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(16px, 2.4vw, 24px);
     padding-left: 0;
   }
 
   .hero-id-copy {
-    margin-top: clamp(16px, 4vw, 34px);
+    margin-top: 0;
+    padding-bottom: 2px;
   }
 
   .hero-name {
@@ -765,7 +772,7 @@
       gap: 80px;
     }
     .hero {
-      margin-top: 40px;
+      margin-top: 0;
       gap: 32px;
     }
     .hero-banner {
@@ -778,9 +785,11 @@
     .hero-profile {
       --hero-avatar-size: clamp(84px, 21.3vw, 164px);
       margin-top: clamp(-82px, -10.65vw, -42px);
+      gap: clamp(12px, 3vw, 18px);
     }
     .hero-id-copy {
-      margin-top: clamp(14px, 4vw, 30px);
+      margin-top: 0;
+      padding-bottom: 2px;
     }
     .footer {
       padding-left: 16px;
