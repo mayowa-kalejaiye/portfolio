@@ -209,7 +209,7 @@
       linear-gradient(to right, var(--background), transparent 4%, transparent 96%, var(--background));
     background-repeat: no-repeat;
     background-position: bottom, center;
-    background-size: 100% clamp(6px, 1.1vw, 10px), 100% 100%;
+    background-size: 100% clamp(3px, 0.5vw, 4px), 100% 100%;
   }
 
   .hero-profile {
@@ -827,17 +827,11 @@
       gap: clamp(12px, 3vw, 18px);
     }
     .hero-id-copy {
-      /* Lift the name across the banner edge; difference keeps it legible on white and black. */
-      margin-bottom: 18px;
-      color: #fff;
-      mix-blend-mode: difference;
+      /* Keep the name on white and the title on the page; blend modes can fail over video on mobile. */
+      margin-bottom: calc(var(--hero-avatar-half) - 24px);
     }
     .hero-name {
-      color: inherit;
-    }
-    .hero-role {
-      color: inherit;
-      opacity: 0.7;
+      color: #000;
     }
     .footer {
       padding-left: 16px;
