@@ -484,12 +484,13 @@ html[data-theme="light"] .icon-sun { display: none; }
   .proj-card:hover .proj-shot,
   .proj-card:focus-visible .proj-shot {
     height: var(--shot-hover);
-    border-radius: 12px;
+    border-radius: 0 0 12px 12px;
     box-shadow: 0 24px 54px rgba(0, 0, 0, 0.3);
   }
 
   .proj-item.has-above .proj-card:hover .proj-shot,
   .proj-item.has-above .proj-card:focus-visible .proj-shot {
+    border-radius: 12px 12px 0 0;
     transform: translateY(calc(var(--shot-peek) - var(--shot-hover)));
   }
 
