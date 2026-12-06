@@ -34,11 +34,28 @@
     <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
 
     <div class="proj-coming">
-      <div class="proj-head">All projects</div>
+      <div class="proj-head-row">
+        <div class="proj-head">All projects</div>
+        <div class="proj-layout" role="group" aria-label="Project layout">
+          <button class="proj-layout-btn is-active" type="button" data-layout="list" aria-label="List view" aria-pressed="true" title="List view">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M2.5 4h1M6 4h7.5M2.5 8h1M6 8h7.5M2.5 12h1M6 12h7.5"></path>
+            </svg>
+          </button>
+          <button class="proj-layout-btn" type="button" data-layout="grid" aria-label="Grid view" aria-pressed="false" title="Grid view">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="4.25" height="4.25" rx="0.6"></rect>
+              <rect x="9.25" y="2.5" width="4.25" height="4.25" rx="0.6"></rect>
+              <rect x="2.5" y="9.25" width="4.25" height="4.25" rx="0.6"></rect>
+              <rect x="9.25" y="9.25" width="4.25" height="4.25" rx="0.6"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
       <p class="proj-lede">A selection of products I&rsquo;ve built and shipped&mdash;from AI systems and client builds to real-time infrastructure and design.</p>
     </div>
 
-    <ul class="proj-list">
+    <ul class="proj-list" id="project-list">
       <li class="proj-item">
         <a class="proj-card" href="setojets.html">
           <div class="proj-shot"><img src="../images/setojets-home.webp" alt="Seto Jets homepage" loading="lazy" decoding="async"></div>
@@ -214,33 +231,91 @@
     });
 
     (function () {
-      var list = document.querySelector('.proj-list');
+      var list = document.getElementById('project-list');
       if (!list) return;
       var items = Array.prototype.slice.call(list.children);
-      var frame;
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.proj-layout-btn'));
+      var frame = null;
 
-      function setDeckOffsets() {
+      function getColumnCount() {
+        if (!list.classList.contains('is-grid')) return 1;
+        var template = window.getComputedStyle(list).gridTemplateColumns;
+        var count = template.split(' ').filter(Boolean).length;
+        return count > 1 ? count : 1;
+      }
+
+      function setSizes() {
         frame = null;
-        var gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+        var isGrid = list.classList.contains('is-grid');
+        var columns = isGrid ? getColumnCount() : 1;
+        var peeks = [];
+
         items.forEach(function (item, index) {
           var card = item.querySelector('.proj-card');
           if (!card) return;
-          var offset = index === 0 ? 0 : items[index - 1].getBoundingClientRect().height + gap;
-          card.style.setProperty('--prev-height', offset + 'px');
+          var innerWidth = Math.max(0, card.clientWidth - 2);
+          var fullHeight = innerWidth * (5.8 / 16);
+          var peek = Math.max(44, Math.round(fullHeight * 0.3));
+          peeks[index] = peek;
+          card.style.setProperty('--shot-peek', peek + 'px');
+        });
+
+        items.forEach(function (item, index) {
+          var card = item.querySelector('.proj-card');
+          if (!card) return;
+          var next = items[index + columns];
+          var hoverHeight = card.offsetHeight;
+          if (next) {
+            var nextCard = next.querySelector('.proj-card');
+            var nextPeek = peeks[index + columns] || 0;
+            if (nextCard) {
+              hoverHeight = nextCard.getBoundingClientRect().top
+                - card.getBoundingClientRect().top
+                + (nextPeek / 2);
+            }
+          }
+          card.style.setProperty('--shot-hover', Math.ceil(hoverHeight) + 'px');
         });
       }
 
-      function scheduleDeck() {
+      function scheduleSizes() {
         if (frame) return;
-        frame = window.requestAnimationFrame(setDeckOffsets);
+        frame = window.requestAnimationFrame(setSizes);
       }
 
-      window.addEventListener('load', scheduleDeck);
-      window.addEventListener('resize', scheduleDeck);
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(scheduleDeck).observe(list);
+      function setLayout(mode, persist) {
+        var isGrid = mode === 'grid';
+        list.classList.toggle('is-grid', isGrid);
+        buttons.forEach(function (button) {
+          var active = button.getAttribute('data-layout') === (isGrid ? 'grid' : 'list');
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (persist) {
+          try { localStorage.setItem('projectLayout', isGrid ? 'grid' : 'list'); } catch (e) {}
+        }
+        scheduleSizes();
       }
-      scheduleDeck();
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setLayout(button.getAttribute('data-layout'), true);
+        });
+      });
+
+      var savedLayout = 'list';
+      try { savedLayout = localStorage.getItem('projectLayout') || 'list'; } catch (e) {}
+      setLayout(savedLayout === 'grid' ? 'grid' : 'list', false);
+
+      window.addEventListener('load', scheduleSizes);
+      window.addEventListener('resize', scheduleSizes);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleSizes);
+      }
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(scheduleSizes).observe(list);
+      }
+      scheduleSizes();
     })();
   </script>
 </body>

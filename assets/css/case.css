@@ -354,12 +354,74 @@ html[data-theme="light"] .icon-sun { display: none; }
   max-width: 55ch;
 }
 
+.proj-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.proj-head-row .proj-head {
+  margin-bottom: 0;
+}
+
+.proj-layout {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--background);
+}
+
+.proj-layout-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.18s, background-color 0.18s;
+}
+
+.proj-layout-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.proj-layout-btn:hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.proj-layout-btn.is-active {
+  color: var(--background);
+  background: var(--foreground);
+}
+
+.proj-layout-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .proj-list {
   --proj-gap: 18px;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: var(--proj-gap);
+}
+
+.proj-list.is-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
 }
 
 .proj-item {
@@ -372,62 +434,40 @@ html[data-theme="light"] .icon-sun { display: none; }
 }
 
 .proj-card {
+  --shot-peek: 88px;
+  --shot-hover: 280px;
   position: relative;
   z-index: 1;
   display: block;
-  overflow: hidden;
+  overflow: visible;
+  padding-top: var(--shot-peek);
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--background);
   text-decoration: none;
-  transform: translateY(0);
-  transition:
-    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease,
-    box-shadow 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.22s ease, box-shadow 0.3s ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .proj-item:hover .proj-card,
-  .proj-card:hover {
-    z-index: 4;
-    transform: translateY(calc(-1 * var(--prev-height, 0px)));
-    border-color: var(--line-strong);
-    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
-  }
-
-  .proj-item:first-child:hover .proj-card {
-    transform: translateY(-12px);
-  }
-
-  .proj-item:hover .proj-shot img,
-  .proj-card:hover .proj-shot img {
-    transform: scale(1.025);
-  }
-
-  .proj-item:hover .proj-name,
-  .proj-card:hover .proj-name {
-    color: var(--accent);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .proj-card,
-  .proj-shot img {
-    transition: none;
-  }
-  .proj-item:hover .proj-card,
-  .proj-card:hover,
-  .proj-item:first-child:hover .proj-card {
-    transform: none;
-  }
+.proj-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
 }
 
 .proj-shot {
-  aspect-ratio: 16 / 5.8;
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  left: 1px;
+  z-index: 2;
+  height: var(--shot-peek);
   overflow: hidden;
+  border-radius: 12px 12px 0 0;
   background: #fff;
-  border-bottom: 1px solid var(--line);
+  will-change: height;
+  transition:
+    height 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 260ms ease,
+    box-shadow 300ms ease;
 }
 
 .proj-shot img {
@@ -436,10 +476,49 @@ html[data-theme="light"] .icon-sun { display: none; }
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proj-card:hover .proj-shot,
+  .proj-card:focus-visible .proj-shot {
+    height: var(--shot-hover);
+    border-radius: 12px;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.3);
+  }
+
+  .proj-card:hover .proj-name,
+  .proj-card:focus-visible .proj-name {
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-card,
+  .proj-shot {
+    transition: none;
+  }
+}
+
+.proj-list.is-grid .proj-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 16px 20px;
+}
+
+.proj-list.is-grid .proj-meta {
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .proj-list.is-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .proj-row {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
