@@ -183,7 +183,20 @@
     min-height: 150px;
     overflow: hidden;
     background: #fff;
-    box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.85);
+  }
+
+  .hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(10px, 1.5vw, 14px);
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      var(--background) 0%,
+      color-mix(in srgb, var(--background) 62%, transparent) 46%,
+      transparent 100%
+    );
   }
 
   .hero-banner img,
@@ -284,6 +297,43 @@
   .link-underline:hover {
     color: var(--accent);
     text-decoration-color: var(--accent);
+  }
+
+  .link-preview {
+    position: fixed;
+    z-index: 300;
+    width: min(320px, calc(100vw - 32px));
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--background);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+    opacity: 0;
+    transform: translateY(7px) scale(0.98);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    will-change: opacity, transform;
+  }
+
+  .link-preview.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .link-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-preview {
+      transition: none;
+    }
   }
 
   .label,
@@ -815,11 +865,14 @@
       gap: clamp(12px, 3vw, 18px);
     }
     .hero-id-copy {
-      /* Keep the name on white and the title on the page; blend modes can fail over video on mobile. */
-      margin-bottom: calc(var(--hero-avatar-half) - 24px);
+      /* Keep the copy clear of the banner's inset bottom fade. */
+      margin-bottom: calc(var(--hero-avatar-half) - 22px);
     }
     .hero-name {
       color: #000;
+    }
+    .hero-role {
+      color: #5f5f5f;
     }
     .footer {
       padding-left: 16px;
@@ -986,7 +1039,7 @@
 
     <h2 class="hero-headline">I build software.<br/>Then I ship it.</h2>
 
-    <p class="text-body">I take products from idea to shipped&mdash;backend systems, real-time infrastructure, and applied AI that holds up in production. My latest, <a href="projects/setojets.html" class="link-underline">Seto Jets</a>, is a private jet charter platform I built end-to-end as CTO&mdash;fleet and route search, aircraft detail pages, availability and broker-confirmed booking requests, plus the backend and ops console behind it. Before that, <a href="projects/gigscout.html" class="link-underline">GigScout</a> went from zero to a live AI SaaS with paying users in three weeks&mdash;serving 4149+ scored matches on $0.70 of AI spend. I build in public on <a href="https://x.com/MayowaSWE" target="_blank" rel="noopener noreferrer" class="link-underline">X</a>, keep the formal write-ups on <a href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn</a>, and most of the code lands on <a href="https://github.com/mayowa-kalejaiye" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub</a>. If you&rsquo;d rather skip the reading, it all fits on <a href="./Oluwamayowa-Kalejaiye-CV.pdf" target="_blank" rel="noopener noreferrer" class="link-underline">my CV</a>.</p>
+    <p class="text-body">I take products from idea to shipped&mdash;backend systems, real-time infrastructure, and applied AI that holds up in production. My latest, <a href="projects/setojets.html" class="link-underline" data-preview="images/link-previews/setojets.webp" data-preview-alt="Seto Jets homepage preview">Seto Jets</a>, is a private jet charter platform I built end-to-end as CTO&mdash;fleet and route search, aircraft detail pages, availability and broker-confirmed booking requests, plus the backend and ops console behind it. Before that, <a href="projects/gigscout.html" class="link-underline" data-preview="images/link-previews/gigscout.webp" data-preview-alt="GigScout homepage preview">GigScout</a> went from zero to a live AI SaaS with paying users in three weeks&mdash;serving 4149+ scored matches on $0.70 of AI spend. I build in public on <a href="https://x.com/MayowaSWE" target="_blank" rel="noopener noreferrer" class="link-underline" data-preview="images/link-previews/x.webp" data-preview-alt="Mayowa on X preview">X</a>, keep the formal write-ups on <a href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer" class="link-underline" data-preview="images/link-previews/linkedin.webp" data-preview-alt="Mayowa on LinkedIn preview">LinkedIn</a>, and most of the code lands on <a href="https://github.com/mayowa-kalejaiye" target="_blank" rel="noopener noreferrer" class="link-underline" data-preview="images/link-previews/github.webp" data-preview-alt="Mayowa on GitHub preview">GitHub</a>. If you&rsquo;d rather skip the reading, it all fits on <a href="./Oluwamayowa-Kalejaiye-CV.pdf" target="_blank" rel="noopener noreferrer" class="link-underline" data-preview="images/link-previews/cv.webp" data-preview-alt="Mayowa Kalejaiye CV preview">my CV</a>.</p>
   </section>
 
   <section id="work">
@@ -1033,7 +1086,7 @@
             <div class="project-content">
               <div>
                 <div class="project-title">Failures</div>
-                <div class="project-meta">MCP &middot; AST &middot; Python</div>
+                <div class="project-meta">Live &middot; MCP &middot; AST &middot; Python</div>
               </div>
               <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
             </div>
@@ -1390,6 +1443,10 @@
   </button>
 </footer>
 
+<div class="link-preview" id="linkPreview" role="tooltip" aria-hidden="true">
+  <img alt="">
+</div>
+
 <script>
   const toggle = document.getElementById('themeToggle');
   toggle.addEventListener('click', () => {
@@ -1464,6 +1521,92 @@
       }
     });
   }
+</script>
+<script>
+  (function () {
+    var preview = document.getElementById('linkPreview');
+    if (!preview) return;
+
+    var image = preview.querySelector('img');
+    var activeLink = null;
+    var hideTimer = null;
+    var positionFrame = null;
+
+    function positionPreview(link) {
+      if (!link) return;
+      var rect = link.getBoundingClientRect();
+      var width = preview.offsetWidth;
+      var height = preview.offsetHeight;
+      var gap = 12;
+      var left = rect.left + (rect.width / 2) - (width / 2);
+      var top = rect.bottom + gap;
+
+      left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+      if (top + height > window.innerHeight - 12) {
+        top = rect.top - height - gap;
+      }
+      top = Math.max(12, Math.min(top, window.innerHeight - height - 12));
+
+      preview.style.left = Math.round(left) + 'px';
+      preview.style.top = Math.round(top) + 'px';
+    }
+
+    function schedulePosition() {
+      if (!activeLink || positionFrame) return;
+      positionFrame = window.requestAnimationFrame(function () {
+        positionFrame = null;
+        positionPreview(activeLink);
+      });
+    }
+
+    function showPreview(link) {
+      var src = link.getAttribute('data-preview');
+      if (!src) return;
+
+      window.clearTimeout(hideTimer);
+      activeLink = link;
+
+      if (image.getAttribute('src') !== src) {
+        image.src = src;
+      }
+      image.alt = link.getAttribute('data-preview-alt') || '';
+      preview.classList.add('is-visible');
+      preview.setAttribute('aria-hidden', 'false');
+      positionPreview(link);
+
+      if (image.decode) {
+        image.decode().then(function () {
+          if (activeLink === link) positionPreview(link);
+        }).catch(function () {});
+      }
+    }
+
+    function hidePreview() {
+      window.clearTimeout(hideTimer);
+      activeLink = null;
+      preview.classList.remove('is-visible');
+      preview.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('a[data-preview]').forEach(function (link) {
+      link.addEventListener('mouseenter', function () {
+        showPreview(link);
+      });
+      link.addEventListener('mouseleave', function () {
+        hideTimer = window.setTimeout(hidePreview, 70);
+      });
+      link.addEventListener('focus', function () {
+        showPreview(link);
+      });
+      link.addEventListener('blur', hidePreview);
+    });
+
+    window.addEventListener('scroll', schedulePosition, { passive: true });
+    window.addEventListener('resize', schedulePosition);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') hidePreview();
+    });
+  })();
 </script>
 </body>
 </html>
