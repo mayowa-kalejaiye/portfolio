@@ -463,9 +463,11 @@ html[data-theme="light"] .icon-sun { display: none; }
   overflow: hidden;
   border-radius: 12px 12px 0 0;
   background: #fff;
-  will-change: height;
+  transform: translateY(0);
+  will-change: height, transform;
   transition:
     height 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
     border-radius 260ms ease,
     box-shadow 300ms ease;
 }
@@ -484,6 +486,11 @@ html[data-theme="light"] .icon-sun { display: none; }
     height: var(--shot-hover);
     border-radius: 12px;
     box-shadow: 0 24px 54px rgba(0, 0, 0, 0.3);
+  }
+
+  .proj-item.has-above .proj-card:hover .proj-shot,
+  .proj-item.has-above .proj-card:focus-visible .proj-shot {
+    transform: translateY(calc(var(--shot-peek) - var(--shot-hover)));
   }
 
   .proj-card:hover .proj-name,
