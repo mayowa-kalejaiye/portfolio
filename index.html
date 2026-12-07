@@ -581,8 +581,26 @@
     padding: 24px 26px 26px;
   }
 
+  .building-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .building-logo {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    color: var(--foreground);
+  }
+
+  .building-logo-accent {
+    fill: var(--accent);
+  }
+
   .building-title {
-    margin: 0 0 8px;
+    margin: 0;
     font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 25px;
     font-weight: 600;
@@ -1390,7 +1408,15 @@
         </div>
         <div class="building-copy">
           <div>
-            <h4 class="building-title">Rooster</h4>
+            <div class="building-title-row">
+              <svg class="building-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="12" height="12" fill="currentColor"></rect>
+                <rect x="18" y="2" width="12" height="12" class="building-logo-accent"></rect>
+                <rect x="2" y="18" width="12" height="12" fill="currentColor"></rect>
+                <rect x="18" y="18" width="12" height="12" fill="currentColor"></rect>
+              </svg>
+              <h4 class="building-title">Rooster</h4>
+            </div>
             <p class="building-desc">A private relationship desk that turns public signals into a ranked, sourced list of people worth knowing&mdash;with the evidence attached and the next move left to you.</p>
           </div>
           <div class="building-side">
