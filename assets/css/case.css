@@ -367,6 +367,59 @@ html[data-theme="light"] .icon-sun { display: none; }
   font-size: 12px;
 }
 
+.case-reception-lede {
+  margin-bottom: 20px;
+}
+
+.case-quotes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .case-quotes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.case-quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+
+.case-quote blockquote {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.case-quote figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.case-quote-name {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.case-quote-role {
+  font-size: 12px;
+  color: var(--text-label);
+}
+
 .case-footer {
   width: 100%;
   max-width: 860px;
