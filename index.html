@@ -513,6 +513,140 @@
     height: 18px;
   }
 
+  .building-block {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .building-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .building-kicker {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--text-label);
+  }
+
+  .building-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .building-card {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--background);
+  }
+
+  .building-media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f7f7f5;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .building-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .building-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: end;
+    padding: 24px 26px 26px;
+  }
+
+  .building-title {
+    margin: 0 0 8px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  .building-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 56ch;
+  }
+
+  .building-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    text-align: right;
+  }
+
+  .building-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    color: var(--text-label);
+    max-width: 24ch;
+  }
+
+  .building-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    padding-bottom: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .building-link:hover {
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .building-copy {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .building-side {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .building-title {
+      font-size: 22px;
+    }
+  }
+
   .exp-list {
     display: flex;
     flex-direction: column;
@@ -1243,6 +1377,28 @@
         </li>
 
       </ul>
+    </div>
+
+    <div class="building-block">
+      <div class="building-head">
+        <h3 class="building-kicker">Currently building</h3>
+        <span class="building-status">In development</span>
+      </div>
+      <div class="building-card">
+        <div class="building-media">
+          <img src="images/rooster-preview.webp" width="1200" height="675" alt="Rooster working list interface showing ranked people and evidence scores" loading="lazy" decoding="async">
+        </div>
+        <div class="building-copy">
+          <div>
+            <h4 class="building-title">Rooster</h4>
+            <p class="building-desc">A private relationship desk that turns public signals into a ranked, sourced list of people worth knowing&mdash;with the evidence attached and the next move left to you.</p>
+          </div>
+          <div class="building-side">
+            <div class="building-meta">Relationship intelligence<br>Full-stack</div>
+            <a href="mailto:kalejaiyemayowa3@gmail.com?subject=Rooster%20preview%20request" class="building-link">Request a private preview &nearr;</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
