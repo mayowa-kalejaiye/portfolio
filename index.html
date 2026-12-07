@@ -789,18 +789,36 @@
     margin-bottom: 32px;
   }
 
+  .linkedin-track {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .linkedin-track::-webkit-scrollbar {
+    display: none;
+  }
+
   .linkedin-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    align-items: flex-start;
     gap: 16px;
-    align-items: start;
+    width: max-content;
+    padding-left: max(16px, calc(50vw - 406px));
+    padding-right: 16px;
+    padding-bottom: 8px;
   }
 
   .linkedin-item {
     display: block;
+    height: clamp(380px, 46vw, 500px);
+    flex: 0 0 auto;
     border: 1px solid var(--line);
     border-radius: 8px;
     overflow: hidden;
+    background: #ffffff;
     transition: border-color 0.2s;
   }
 
@@ -810,15 +828,10 @@
 
   .linkedin-item img {
     display: block;
-    width: 100%;
-    height: auto;
+    width: auto;
+    height: 100%;
+    max-width: none;
     cursor: zoom-in;
-  }
-
-  @media (max-width: 600px) {
-    .linkedin-grid {
-      grid-template-columns: 1fr;
-    }
   }
 
   .feed-head .label-light {
@@ -1607,11 +1620,13 @@
       <a href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer" class="view-all">Visit profile &nearr;</a>
     </div>
 
-    <div class="linkedin-grid">
-      <a class="linkedin-item" href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer"><img src="images/li1.png" alt="LinkedIn highlight" data-lightbox loading="lazy"></a>
-      <a class="linkedin-item" href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer"><img src="images/li2.png" alt="LinkedIn highlight" data-lightbox loading="lazy"></a>
-      <a class="linkedin-item" href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer"><img src="images/li3.png" alt="LinkedIn highlight" data-lightbox loading="lazy"></a>
-      <a class="linkedin-item" href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer"><img src="images/new.png" alt="LinkedIn highlight" data-lightbox loading="lazy"></a>
+    <div class="linkedin-track" tabindex="0" aria-label="LinkedIn highlights carousel">
+      <div class="linkedin-grid">
+        <a class="linkedin-item" href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer"><img src="images/li1.png" alt="LinkedIn highlight" data-lightbox loading="lazy"></a>
+        <a class="linkedin-item" href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer"><img src="images/li2.png" alt="LinkedIn highlight" data-lightbox loading="lazy"></a>
+        <a class="linkedin-item" href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer"><img src="images/li3.png" alt="LinkedIn highlight" data-lightbox loading="lazy"></a>
+        <a class="linkedin-item" href="https://www.linkedin.com/in/mayowa-kalejaiye/" target="_blank" rel="noopener noreferrer"><img src="images/new.png" alt="LinkedIn highlight" data-lightbox loading="lazy"></a>
+      </div>
     </div>
   </section>
 
@@ -1702,8 +1717,7 @@
 </script>
 <script src="assets/js/case-lightbox.js" defer></script>
 <script>
-  const track = document.querySelector('.track-wrap');
-  if (track) {
+  document.querySelectorAll('.track-wrap, .linkedin-track').forEach((track) => {
     track.addEventListener('wheel', (e) => {
       // If we are scrolling vertically and not holding shift
       if (e.deltaY !== 0 && !e.shiftKey) {
@@ -1718,7 +1732,7 @@
         }
       }
     });
-  }
+  });
 </script>
 <script>
   (function () {
