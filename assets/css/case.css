@@ -323,6 +323,50 @@ html[data-theme="light"] .icon-sun { display: none; }
   font-weight: 600;
 }
 
+.case-paper {
+  margin-top: 20px;
+  padding: clamp(18px, 4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+
+.case-paper-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-label);
+  margin-bottom: 12px;
+}
+
+.case-paper-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+  margin: 0 0 10px;
+  max-width: 62ch;
+}
+
+.case-paper-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 70ch;
+}
+
+.case-paper .case-links {
+  margin: 18px 0 0;
+}
+
+.case-paper .case-link {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
 .case-footer {
   width: 100%;
   max-width: 860px;
