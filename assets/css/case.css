@@ -243,7 +243,6 @@ html[data-theme="light"] .icon-sun { display: none; }
 .case-thumbs {
   display: flex;
   gap: 16px;
-  margin-top: 16px;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-inline: contain;
@@ -252,9 +251,27 @@ html[data-theme="light"] .icon-sun { display: none; }
   scrollbar-width: none;
 }
 
+.gallery {
+  gap: 36px;
+  margin-top: 0;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: max(24px, calc(50vw - 406px));
+  padding-right: 24px;
+  scroll-padding-left: max(24px, calc(50vw - 406px));
+}
+
 .case-thumbs {
   gap: 10px;
   margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    padding-left: 16px;
+    padding-right: 16px;
+    scroll-padding-left: 16px;
+  }
 }
 
 .gallery::-webkit-scrollbar,
