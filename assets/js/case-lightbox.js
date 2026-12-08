@@ -79,3 +79,41 @@
     init();
   }
 })();
+
+(function () {
+  function initHorizontalTracks() {
+    var tracks = document.querySelectorAll('.gallery, .case-thumbs');
+    Array.prototype.forEach.call(tracks, function (track) {
+      if (track.dataset.horizontalTrackReady === 'true') return;
+      track.dataset.horizontalTrackReady = 'true';
+      track.tabIndex = 0;
+      track.setAttribute('role', 'region');
+      track.setAttribute('aria-label', 'Project screenshots — scroll horizontally');
+
+      track.addEventListener('wheel', function (event) {
+        if (event.deltaY === 0 || event.shiftKey) return;
+        var atStart = track.scrollLeft <= 0;
+        var atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+        if ((event.deltaY > 0 && !atEnd) || (event.deltaY < 0 && !atStart)) {
+          event.preventDefault();
+          track.scrollLeft += event.deltaY;
+        }
+      }, { passive: false });
+
+      track.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        track.scrollBy({
+          left: event.key === 'ArrowRight' ? track.clientWidth * 0.82 : track.clientWidth * -0.82,
+          behavior: 'smooth'
+        });
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHorizontalTracks);
+  } else {
+    initHorizontalTracks();
+  }
+})();
